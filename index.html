@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Replication Architecture - Full Lifecycle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        .card { border: none; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border-radius: 10px; margin-bottom: 24px; }
+        .table th { background-color: #f1f5f9; font-size: 0.8rem; text-transform: uppercase; color: #475569; font-weight: 700; letter-spacing: 0.5px; }
+        .action-btn-demo { font-size: 0.8rem; padding: 4px 10px; margin-right: 4px; }
+        .corporate-chip { background-color: #e0ebff; color: #004ecc; border: 1px solid #b3d1ff; font-weight: 600; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; }
+        .email-box { background-color: #fdfae6; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 0.85rem;}
+        .step-badge { width: 28px; height: 28px; background: #0f172a; color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: bold; margin-right: 10px;}
+        .text-xs { font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">Data Replication & Publication Lifecycle</h2>
+        <p class="text-secondary">Complete workflow from Master Creation to Local Execution</p>
+    </div>
+
+    <ul class="nav nav-pills justify-content-center mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4 me-2" id="flow-tab" data-bs-toggle="pill" data-bs-target="#flow-content" type="button" role="tab" aria-controls="flow-content" aria-selected="true">
+                <i class="fa-solid fa-diagram-project me-2"></i> Workflows & UI Concept
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" id="db-tab" data-bs-toggle="pill" data-bs-target="#db-content" type="button" role="tab" aria-controls="db-content" aria-selected="false">
+                <i class="fa-solid fa-database me-2"></i> Database Schema
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        
+        <div class="tab-pane fade show active" id="flow-content" role="tabpanel" aria-labelledby="flow-tab">
+            <div class="card border-top border-4 border-primary">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold m-0"><i class="fa-solid fa-crown text-warning me-2"></i>1. Central Master Dashboard</h5>
+                        <span class="badge bg-primary">Role: MasterDataCreator</span>
+                    </div>
+                    <p class="text-muted small mb-3">This dashboard is exclusively available in the Master Company. It manages the central repository of entities (e.g., Courses) and controls where they are published.</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Course Details</th>
+                                    <th>Status</th>
+                                    <th>Affected Companies</th>
+                                    <th>Publication Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Safety Guidelines 2026</strong><br>
+                                        <span class="text-muted text-xs">Current Version: v2</span>
+                                    </td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Company A</span>
+                                        <span class="badge bg-light text-dark border">Company B</span>
+                                        <span class="badge bg-light text-dark border">Company D</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-primary action-btn-demo"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button class="btn btn-primary action-btn-demo"><i class="fa-solid fa-paper-plane"></i> Publish</button>
+                                        <button class="btn btn-outline-danger action-btn-demo"><i class="fa-solid fa-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>HR Policies (Draft)</strong><br>
+                                        <span class="text-muted text-xs">Current Version: v1</span>
+                                    </td>
+                                    <td><span class="badge bg-secondary">Draft</span></td>
+                                    <td><span class="text-muted text-xs">Not published yet</span></td>
+                                    <td>
+                                        <button class="btn btn-outline-primary action-btn-demo"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button class="btn btn-primary action-btn-demo"><i class="fa-solid fa-paper-plane"></i> Publish</button>
+                                        <button class="btn btn-outline-danger action-btn-demo"><i class="fa-solid fa-trash"></i> Delete Draft</button>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>
+                                        <strong>Awareness 2026</strong><br>
+                                        <span class="text-muted text-xs">Current Version: v2</span>
+                                    </td>
+                                     <td><span class="badge bg-secondary">Draft</span></td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Company A</span>
+                                        <span class="badge bg-light text-dark border">Company B</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-primary action-btn-demo"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button class="btn btn-primary action-btn-demo"><i class="fa-solid fa-paper-plane"></i> Publish</button>
+                                        <button class="btn btn-outline-danger action-btn-demo"><i class="fa-solid fa-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-7">
+                    <div class="card h-100 border-top border-4 border-info">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3"><i class="fa-solid fa-gears text-info me-2"></i>2. The Publish Engine & Versioning</h5>
+                            
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="step-badge">A</div>
+                                <div>
+                                    <strong>Target Selection & Version Bump</strong><br>
+                                    <span class="text-muted small">When the Master clicks 'Publish', they select target companies. The system immediately increments the <strong>Version Number (e.g., v1 becomes v2)</strong> to maintain historical integrity.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="step-badge">B</div>
+                                <div>
+                                    <strong>Background Replication (Flags)</strong><br>
+                                    <span class="text-muted small">The engine clones data based on configuration flags:</span>
+                                    <ul class="mb-0 mt-1 small text-muted">
+                                        <li><code>ReplicateOnCreate:</code> Auto-syncs to newly onboarded companies.</li>
+                                        <li><code>ReplicateOnUpdate:</code> Pushes changes silently when Master edits active content.</li>
+                                        <li><code>ReplicateOnDelete:</code> Auto-archives local replicas if Master deletes the course.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-5">
+                    <div class="card h-100 bg-light border-0">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center">
+                            <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-envelope-circle-check text-success me-2"></i>Automated Email Notification</h6>
+                            <div class="email-box shadow-sm bg-white">
+                                <p class="mb-1"><strong>To:</strong> Server Administrator</p>
+                                <p class="mb-2"><strong>Subject:</strong> Course Published / Updated</p>
+                                <hr class="my-2">
+                                <p class="mb-1 text-muted small">A master data entity has been published via the Replication Engine.</p>
+                                <ul class="small mb-0 ps-3 text-secondary">
+                                    <li><strong>Entity Name:</strong> Safety Guidelines 2026</li>
+                                    <li><strong>New Version:</strong> v2</li>
+                                    <li><strong>Affected Companies:</strong> Company A, Company B, Company D</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-top border-4 border-success">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4"><i class="fa-solid fa-building-user text-success me-2"></i>3. Local Company Dashboard (End Result)</h5>
+                    <p class="text-muted small mb-3">Local branches see the replicated data. The UI visually distinguishes between inherited corporate content and locally authored content.</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50%;">Entity Name</th>
+                                    <th>Allowed Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Safety Guidelines 2026</strong>   <span class="corporate-chip"><i class="fa-solid fa-building-shield me-1"></i> Corporate Content</span><br>
+                                        <span class="text-muted text-xs">Version: v2</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-primary action-btn-demo"><i class="fa-solid fa-bolt"></i> Create Training Action</button>
+                                        <div class="text-danger text-xs fw-semibold mt-1"><i class="fa-solid fa-lock me-1"></i>Read-Only (Managed Centrally)</div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Local Branch Fire Drill</strong><br>
+                                        <span class="text-muted text-xs">Version: v1</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-primary action-btn-demo"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button class="btn btn-outline-danger action-btn-demo"><i class="fa-solid fa-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-secondary mt-3 border-0 d-flex align-items-center p-3 mb-0">
+                        <i class="fa-solid fa-shield-halved fa-2x text-secondary me-3"></i>
+                        <div>
+                            <strong class="d-block text-dark">Data Isolation (Snapshot Logic)</strong>
+                            <span class="text-muted small">When a local company "Confirms" a Training Action built from Corporate Content, the system takes a JSON Snapshot. If the Master publishes v3 tomorrow, the confirmed Training Action will safely remain locked to v2 data.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="db-content" role="tabpanel" aria-labelledby="db-tab">
+            <div class="accordion" id="dbAccordion">
+                
+                <div class="accordion-item card mb-2 border-0 shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pubTable">
+                            <i class="fa-solid fa-route me-2 text-primary"></i> 1. EntityPublication (The Mapping Tracker)
+                        </button>
+                    </h2>
+                    <div id="pubTable" class="accordion-collapse collapse show" data-bs-parent="#dbAccordion">
+                        <div class="accordion-body p-0">
+                            <table class="table table-striped mb-0">
+                                <thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Id</td><td>long</td><td>PK</td></tr>
+                                    <tr><td>EntityType</td><td>string</td><td>e.g., "Course", "Quiz"</td></tr>
+                                    <tr><td>MasterEntityId</td><td>string</td><td>ID of original record</td></tr>
+                                    <tr><td>PublisherCompanyId</td><td>int</td><td>Company who published it</td></tr>
+                                    <tr><td>TargetCompanyId</td><td>int</td><td>Destination Local Company</td></tr>
+                                    <tr><td>ReplicaEntityId</td><td>string</td><td>Cloned record ID</td></tr>
+                                    <tr><td>LastPublishedVersion</td><td>int</td><td>Sync check</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item card mb-2 border-0 shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#genericEntityTable">
+                            <i class="fa-solid fa-box me-2 text-primary"></i> 2. Replicable Entity (e.g., Courses)
+                        </button>
+                    </h2>
+                    <div id="genericEntityTable" class="accordion-collapse collapse" data-bs-parent="#dbAccordion">
+                        <div class="accordion-body p-0">
+                            <table class="table table-striped mb-0">
+                                <thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Id</td><td>int</td><td>PK</td></tr>
+                                    <tr><td>CompanyId</td><td>int</td><td>Current Owner (Data Isolation)</td></tr>
+                                    <tr class="table-primary">
+                                        <td><strong>Origin</strong></td>
+                                        <td>Enum</td>
+                                        <td><strong>Master (0):</strong> Inherited from Master. <br><strong>Local (1):</strong> Created by local company.</td>
+                                    </tr>
+                                    <tr><td>Version</td><td>int</td><td>Version history</td></tr>
+                                    <tr><td>IsReplicable</td><td>bool</td><td>Master control flag</td></tr>
+                                    <tr><td>Status</td><td>Enum</td><td>Draft, Active, Archived</td></tr>
+                                    <tr><td colspan="3"><small class="text-muted">Settings: ReplicateOnCreate, ReplicateOnUpdate, ReplicateOnDelete</small></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item card mb-2 border-0 shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#snapshotTable">
+                            <i class="fa-solid fa-camera me-2 text-primary"></i> 3. EntitySnapshots (Data Protection)
+                        </button>
+                    </h2>
+                    <div id="snapshotTable" class="accordion-collapse collapse" data-bs-parent="#dbAccordion">
+                        <div class="accordion-body p-0">
+                            <table class="table table-striped mb-0">
+                                <thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Id</td><td>long</td><td>PK</td></tr>
+                                    <tr><td>EntityType</td><td>string</td><td>e.g., "Course"</td></tr>
+                                    <tr><td>SnapshotData</td><td>JSON (string)</td><td>Full object freeze at action confirm</td></tr>
+                                    <tr><td>SnapshotVersion</td><td>int</td><td>Version at capture time</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
